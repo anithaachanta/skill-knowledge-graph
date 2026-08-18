@@ -1,4 +1,4 @@
-from app.database import get_driver
+from backend.app.database import get_driver
 
 def get_all_projects_and_developers():
     driver = get_driver()

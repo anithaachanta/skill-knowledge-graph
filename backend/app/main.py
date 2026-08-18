@@ -1,7 +1,7 @@
 import os
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from app.queries import get_all_projects_and_developers, get_skill_gap
+from backend.app.queries import get_all_projects_and_developers, get_skill_gap
 
 app = FastAPI(title="Skill Knowledge Graph API")
 
