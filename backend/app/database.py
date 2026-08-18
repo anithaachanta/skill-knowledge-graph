@@ -10,5 +10,5 @@ PASSWORD = os.getenv("COGNODB_PASSWORD")
 
 def get_driver():
     if not URI or not PASSWORD:
-        raise ValueError("COGNODB_URI and COGNODB_PASSWORD must be configured in .env")
+        raise ValueError("COGNODB_URI and COGNODB_PASSWORD must be configured in environment variables")
     return GraphDatabase.driver(URI, auth=(USER, PASSWORD))

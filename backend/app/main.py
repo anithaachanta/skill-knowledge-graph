@@ -6,19 +6,18 @@ from app.queries import get_all_projects_and_developers, get_skill_gap
 app = FastAPI(title="Skill Knowledge Graph API")
 
 # Define allowed origins
-# Includes local Vite development and deployed frontend URLs
 origins = [
     "http://localhost:5173",                     # Local Vite dev server
     "http://localhost:3000",                     # Local React dev server
-    os.getenv("FRONTEND_URL", ""),              # Dynamic URL from Render Environment Variables
+    os.getenv("FRONTEND_URL", ""),              # Dynamic frontend URL from Render environment variables
 ]
 
-# Clean out empty strings if FRONTEND_URL is not set locally
+# Filter out empty string if FRONTEND_URL is not set yet
 allowed_origins = [origin for origin in origins if origin]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=allowed_origins if allowed_origins else ["*"], # Fallback during testing
+    allow_origins=["*"] if not os.getenv("FRONTEND_URL") else allowed_origins,  # Fallback to "*" during early testing
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -26,7 +25,6 @@ app.add_middleware(
 
 @app.get("/")
 def health_check():
-    """Simple root check to verify the server is live."""
     return {"status": "ok", "message": "Skill Knowledge Graph API is running"}
 
 @app.get("/api/initial-data")
