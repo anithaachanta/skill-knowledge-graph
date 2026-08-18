@@ -1,4 +1,5 @@
 fastapi
-unicorn
+uvicorn
 python-dotenv
+neo4j
 cognoDB
